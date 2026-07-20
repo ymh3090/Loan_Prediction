@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LoanIQ | AI Loan Approval</title>
+
+
+    <!-- Google Font -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+
+    <!-- Custom CSS -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         Sidebar
+    ========================================== -->
+
+    <aside class="sidebar">
+
+
+        <div class="brand">
+
+            <div class="brand-icon">
+
+                <i class="fa-solid fa-chart-line"></i>
+
+            </div>
+
+            <span>Loan<span class="brand-highlight">IQ</span></span>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+
+            <a href="#" class="nav-item active">
+
+                <i class="fa-solid fa-grid-2"></i>
+
+                <span>Dashboard</span>
+
+            </a>
+
+
+            <a href="#prediction" class="nav-item">
+
+                <i class="fa-solid fa-magnifying-glass-chart"></i>
+
+                <span>New Prediction</span>
+
+            </a>
+
+
+            <a href="#model" class="nav-item">
+
+                <i class="fa-solid fa-microchip"></i>
+
+                <span>AI Model</span>
+
+            </a>
+
+
+        </nav>
+
+
+        <div class="sidebar-footer">
+
+
+            <div class="ai-status">
+
+                <span class="status-dot"></span>
+
+                <div>
+
+                    <strong>AI System</strong>
+
+                    <small>Ready to analyze</small>
+
+                </div>
+
+            </div>
+
+
+            <div class="sidebar-version">
+
+                LoanIQ v1.0
+
+            </div>
+
+
+        </div>
+
+
+    </aside>
+
+
+    <!-- =========================================
+         Main Content
+    ========================================== -->
+
+    <main class="main-content">
+
+
+        <!-- Top Bar -->
+
+        <header class="topbar">
+
+
+            <div class="mobile-menu">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </div>
+
+
+            <div class="breadcrumb">
+
+                <span>Workspace</span>
+
+                <i class="fa-solid fa-chevron-right"></i>
+
+                <strong>Dashboard</strong>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <div class="system-time">
+
+                    <i class="fa-regular fa-clock"></i>
+
+                    <span id="currentTime">--:--</span>
+
+                </div>
+
+
+                <div class="profile">
+
+                    <div class="profile-avatar">
+
+                        AI
+
+                    </div>
+
+                    <div class="profile-info">
+
+                        <strong>Loan Analyst</strong>
+
+                        <small>AI Workspace</small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </header>
+
+
+        <!-- =========================================
+             Hero Section
+        ========================================== -->
+
+        <section class="hero-section">
+
+
+            <div class="hero-content">
+
+
+                <div class="hero-badge">
+
+                    <span class="pulse-dot"></span>
+
+                    AI-POWERED DECISION SYSTEM
+
+                </div>
+
+
+                <h1>
+
+                    Smart decisions.
+
+                    <span>Better outcomes.</span>
+
+                </h1>
+
+
+                <p>
+
+                    Analyze loan applications using machine learning
+
+                    and make faster, data-driven decisions.
+
+                </p>
+
+
+                <a href="#prediction" class="hero-button">
+
+                    Start New Prediction
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+
+            </div>
+
+
+            <div class="hero-visual">
+
+
+                <div class="orb orb-one"></div>
+
+                <div class="orb orb-two"></div>
+
+
+                <div class="ai-card">
+
+
+                    <div class="ai-card-header">
+
+                        <div class="ai-icon">
+
+                            <i class="fa-solid fa-brain"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <strong>Random Forest</strong>
+
+                            <small>Machine Learning Model</small>
+
+                        </div>
+
+
+                        <span class="live-badge">
+
+                            LIVE
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="ai-card-body">
+
+
+                        <div class="model-stat">
+
+                            <span>Model Status</span>
+
+                            <strong class="online">
+
+                                <i class="fa-solid fa-circle"></i>
+
+                                Online
+
+                            </strong>
+
+                        </div>
+
+
+                        <div class="model-stat">
+
+                            <span>Features</span>
+
+                            <strong>14</strong>
+
+                        </div>
+
+
+                        <div class="model-stat">
+
+                            <span>Decision Type</span>
+
+                            <strong>Binary</strong>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div class="model-visualizer">
+
+                        <div class="visualizer-line line-1"></div>
+
+                        <div class="visualizer-line line-2"></div>
+
+                        <div class="visualizer-line line-3"></div>
+
+                        <div class="visualizer-node node-1"></div>
+
+                        <div class="visualizer-node node-2"></div>
+
+                        <div class="visualizer-node node-3"></div>
+
+                        <div class="visualizer-node node-4"></div>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =========================================
+             Stats Cards
+        ========================================== -->
+
+        <section class="stats-grid">
+
+
+            <div class="stat-card">
+
+
+                <div class="stat-icon purple">
+
+                    <i class="fa-solid fa-brain"></i>
+
+                </div>
+
+
+                <div class="stat-content">
+
+                    <span>AI Model</span>
+
+                    <strong>Random Forest</strong>
+
+                    <small>
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        Ready for prediction
+
+                    </small>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="stat-card">
+
+
+                <div class="stat-icon blue">
+
+                    <i class="fa-solid fa-sliders"></i>
+
+                </div>
+
+
+                <div class="stat-content">
+
+                    <span>Input Features</span>
+
+                    <strong>14</strong>
+
+                    <small>
+
+                        <i class="fa-solid fa-layer-group"></i>
+
+                        Financial indicators
+
+                    </small>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="stat-card">
+
+
+                <div class="stat-icon green">
+
+                    <i class="fa-solid fa-bolt"></i>
+
+                </div>
+
+
+                <div class="stat-content">
+
+                    <span>Prediction Speed</span>
+
+                    <strong>&lt; 1 sec</strong>
+
+                    <small>
+
+                        <i class="fa-solid fa-rocket"></i>
+
+                        Instant analysis
+
+                    </small>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =========================================
+             Prediction Section
+        ========================================== -->
+
+        <section id="prediction" class="prediction-section">
+
+
+            <div class="section-heading">
+
+
+                <div>
+
+                    <div class="section-label">
+
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                        NEW ANALYSIS
+
+                    </div>
+
+
+                    <h2>Loan Approval Prediction</h2>
+
+
+                    <p>
+
+                        Enter the applicant's financial information
+
+                        to generate an AI-powered prediction.
+
+                    </p>
+
+                </div>
+
+
+                <div class="step-indicator">
+
+                    <span class="step active">1</span>
+
+                    <div class="step-line"></div>
+
+                    <span class="step">2</span>
+
+                    <div class="step-line"></div>
+
+                    <span class="step">3</span>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="prediction-layout">
+
+
+                <!-- Form -->
+
+                <div class="prediction-form-card">
+
+
+                    <form id="predictionForm">
+
+
+                        <!-- Applicant Information -->
+
+                        <div class="form-section">
+
+
+                            <div class="form-section-title">
+
+                                <div class="section-number">01</div>
+
+
+                                <div>
+
+                                    <h3>Applicant Information</h3>
+
+                                    <p>Basic applicant profile</p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="form-grid">
+
+
+                                <div class="input-group">
+
+                                    <label>
+
+                                        Number of Dependents
+
+                                        <span>*</span>
+
+                                    </label>
+
+
+                                    <div class="input-wrapper">
+
+                                        <i class="fa-solid fa-people-group"></i>
+
+                                        <input type="number"
+
+                                               name="no_of_dependents"
+
+                                               placeholder="e.g. 2"
+
+                                               min="0"
+
+                                               required>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="input-group">
+
+                                    <label>
+
+                                        Education
+
+                                        <span>*</span>
+
+                                    </label>
+
+
+                                    <div class="input-wrapper">
+
+                                        <i class="fa-solid fa-graduation-cap"></i>
+
+                                        <select name="education" required>
+
+                                            <option value="" disabled selected>
+
+                                                Select education
+
+                                            </option>
+
+                                            <option value="1">
+
+                                                Graduate
+
+                                            </option>
+
+                                            <option value="0">
+
+                                                Not Graduate
+
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="input-group">
+
+                                    <label>
+
+                                        Self Employed
+
+                                        <span>*</span>
+
+                                    </label>
+
+
+                                    <div class="input-wrapper">
+
+                                        <i class="fa-solid fa-briefcase"></i>
+
+                                        <select name="self_employed" required>
+
+                                            <option value="" disabled selected>
+
+                                                Select status
+
+                                            </option>
+
+                                            <option value="1">
+
+                                                Yes
+
+                                            </option>
+
+                                            <option value="0">
+
+                                                No
+
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+                                </div>
+
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Loan Information -->
+
+                        <div class="form-section">
+
+
+                            <div class="form-section-title">
+
+                                <div class="section-number">02</div>
+
+
+                                <div>
+
+                                    <h3>Loan Information</h3>
+
+                                    <p>Loan and credit details</p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="form-grid">
+
+
+                                <div class="input-group">
+
+                                    <label>
+
+                                        Annual Income
+
+                                        <span>*</span>
+
+                                    </label>
+
+
+                                    <div class="input-wrapper">
+
+                                        <i class="fa-solid fa-money-bill-trend-up"></i>
+
+                                        <input type="number"
+
+                                               name="income_annum"
+
+                                               placeholder="e.g. 500000"
+
+                                               min="1"
+
+                                               required>
+
+                                    </div>
+
+
+                                    <small class="input-hint">
+
+                                        Enter annual income
+
+                                    </small>
+
+                                </div>
+
+
+                                <div class="input-group">
+
+                                    <label>
+
+                                        Loan Amount
+
+                                        <span>*</span>
+
+                                    </label>
+
+
+                                    <div class="input-wrapper">
+
+                                        <i class="fa-solid fa-sack-dollar"></i>
+
+                                        <input type="number"
+
+                                               name="loan_amount"
+
+                                               placeholder="e.g. 200000"
+
+                                               min="1"
+
+                                               required>
+
+                                    </div>
+
+
+                                    <small class="input-hint">
+
+                                        Requested loan amount
+
+                                    </small>
+
+                                </div>
+
+
+                                <div class="input-group">
+
+                                    <label>
+
+                                        Loan Term
+
+                                        <span>*</span>
+
+                                    </label>
+
+
+                                    <div class="input-wrapper">
+
+                                        <i class="fa-solid fa-calendar-days"></i>
+
+                                        <input type="number"
+
+                                               name="loan_term"
+
+                                               placeholder="e.g. 10"
+
+                                               min="1"
+
+                                               required>
+
+                                    </div>
+
+
+                                    <small class="input-hint">
+
+                                        Duration in years
+
+                                    </small>
+
+                                </div>
+
+
+                                <div class="input-group">
+
+                                    <label>
+
+                                        CIBIL Score
+
+                                        <span>*</span>
+
+                                    </label>
+
+
+                                    <div class="input-wrapper">
+
+                                        <i class="fa-solid fa-chart-simple"></i>
+
+                                        <input type="number"
+
+                                               name="cibil_score"
+
+                                               placeholder="e.g. 750"
+
+                                               min="0"
+
+                                               max="900"
+
+                                               required>
+
+                                    </div>
+
+
+                                    <small class="input-hint">
+
+                                        Score range: 0 - 900
+
+                                    </small>
+
+                                </div>
+
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Assets Information -->
+
+                        <div class="form-section">
+
+
+                            <div class="form-section-title">
+
+                                <div class="section-number">03</div>
+
+
+                                <div>
+
+                                    <h3>Asset Information</h3>
+
+                                    <p>Applicant financial assets</p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="form-grid">
+
+
+                                <div class="input-group">
+
+                                    <label>
+
+                                        Residential Assets
+
+                                        <span>*</span>
+
+                                    </label>
+
+
+                                    <div class="input-wrapper">
+
+                                        <i class="fa-solid fa-house"></i>
+
+                                        <input type="number"
+
+                                               name="residential_assets_value"
+
+                                               placeholder="e.g. 1000000"
+
+                                               min="0"
+
+                                               required>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="input-group">
+
+                                    <label>
+
+                                        Commercial Assets
+
+                                        <span>*</span>
+
+                                    </label>
+
+
+                                    <div class="input-wrapper">
+
+                                        <i class="fa-solid fa-building"></i>
+
+                                        <input type="number"
+
+                                               name="commercial_assets_value"
+
+                                               placeholder="e.g. 500000"
+
+                                               min="0"
+
+                                               required>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="input-group">
+
+                                    <label>
+
+                                        Luxury Assets
+
+                                        <span>*</span>
+
+                                    </label>
+
+
+                                    <div class="input-wrapper">
+
+                                        <i class="fa-solid fa-gem"></i>
+
+                                        <input type="number"
+
+                                               name="luxury_assets_value"
+
+                                               placeholder="e.g. 250000"
+
+                                               min="0"
+
+                                               required>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="input-group">
+
+                                    <label>
+
+                                        Bank Assets
+
+                                        <span>*</span>
+
+                                    </label>
+
+
+                                    <div class="input-wrapper">
+
+                                        <i class="fa-solid fa-building-columns"></i>
+
+                                        <input type="number"
+
+                                               name="bank_asset_value"
+
+                                               placeholder="e.g. 300000"
+
+                                               min="0"
+
+                                               required>
+
+                                    </div>
+
+                                </div>
+
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Submit -->
+
+                        <div class="form-actions">
+
+
+                            <button type="button"
+
+                                    class="clear-button"
+
+                                    id="clearForm">
+
+                                <i class="fa-solid fa-rotate-left"></i>
+
+                                Clear
+
+                            </button>
+
+
+                            <button type="submit"
+
+                                    class="predict-button"
+
+                                    id="predictButton">
+
+
+                                <span class="button-text">
+
+                                    Generate Prediction
+
+                                </span>
+
+
+                                <span class="button-loader">
+
+                                    <i class="fa-solid fa-spinner fa-spin"></i>
+
+                                    Analyzing...
+
+                                </span>
+
+
+                                <i class="fa-solid fa-arrow-right button-arrow"></i>
+
+                            </button>
+
+
+                        </div>
+
+
+                    </form>
+
+
+                </div>
+
+
+                <!-- Result Panel -->
+
+                <div class="result-card" id="resultCard">
+
+
+                    <div class="result-empty" id="emptyResult">
+
+
+                        <div class="empty-icon">
+
+                            <i class="fa-solid fa-chart-pie"></i>
+
+                        </div>
+
+
+                        <h3>Awaiting Analysis</h3>
+
+
+                        <p>
+
+                            Complete the application form
+
+                            and generate a prediction.
+
+                        </p>
+
+
+                        <div class="empty-line"></div>
+
+
+                        <small>
+
+                            <i class="fa-solid fa-shield-halved"></i>
+
+                            Powered by Random Forest AI
+
+                        </small>
+
+                    </div>
+
+
+                    <div class="result-content" id="resultContent">
+
+
+                        <div class="result-top">
+
+
+                            <div class="result-label">
+
+                                AI PREDICTION
+
+                            </div>
+
+
+                            <div class="result-icon" id="resultIcon">
+
+                                <i class="fa-solid fa-check"></i>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <h2 id="resultTitle">
+
+                            Loan Approved
+
+                        </h2>
+
+
+                        <p id="resultDescription">
+
+                            Based on the provided financial information.
+
+                        </p>
+
+
+                        <div class="confidence-section">
+
+
+                            <div class="confidence-header">
+
+                                <span>Model Confidence</span>
+
+                                <strong id="confidenceValue">
+
+                                    0%
+
+                                </strong>
+
+                            </div>
+
+
+                            <div class="confidence-bar">
+
+                                <div class="confidence-progress"
+
+                                     id="confidenceProgress">
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="analysis-grid">
+
+
+                            <div class="analysis-item">
+
+                                <span>CIBIL Score</span>
+
+                                <strong id="cibilStatus">-</strong>
+
+                            </div>
+
+
+                            <div class="analysis-item">
+
+                                <span>Loan-to-Income</span>
+
+                                <strong id="loanStatus">-</strong>
+
+                            </div>
+
+
+                            <div class="analysis-item">
+
+                                <span>Asset Coverage</span>
+
+                                <strong id="assetStatus">-</strong>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <div class="result-footer">
+
+                            <i class="fa-solid fa-circle-info"></i>
+
+                            AI prediction generated from 14 financial features.
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =========================================
+             Model Information
+        ========================================== -->
+
+        <section id="model" class="model-section">
+
+
+            <div class="model-info-card">
+
+
+                <div class="model-info-icon">
+
+                    <i class="fa-solid fa-microchip"></i>
+
+                </div>
+
+
+                <div class="model-info-content">
+
+                    <span class="section-label">
+
+                        ABOUT THE MODEL
+
+                    </span>
+
+
+                    <h2>
+
+                        Intelligent financial analysis
+
+                    </h2>
+
+
+                    <p>
+
+                        LoanIQ uses a Random Forest machine learning
+
+                        model to analyze 14 financial indicators and
+
+                        predict loan approval outcomes.
+
+                    </p>
+
+                </div>
+
+
+                <div class="model-features">
+
+
+                    <div>
+
+                        <strong>14</strong>
+
+                        <span>Features</span>
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>AI</strong>
+
+                        <span>Powered</span>
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>RF</strong>
+
+                        <span>Algorithm</span>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+        <!-- Footer -->
+
+        <footer class="footer">
+
+
+            <span>LoanIQ © 2026</span>
+
+            <span>AI Loan Approval System</span>
+
+        </footer>
+
+
+    </main>
+
+
+    <!-- Custom JavaScript -->
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+
+</body>
+
+</html>
