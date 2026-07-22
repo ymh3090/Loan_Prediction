@@ -85,18 +85,8 @@ The project implements machine learning classification models to predict loan ap
 
 Contributions are welcome! Please feel free to submit pull requests or open issues for bugs and feature requests.
 
-## 📄 License
-
-This project is open source and available on GitHub.
-
-## 👤 Author
-
-**ymh3090**
-
 ## 📞 Support
 
 For questions or issues, please open an issue in the repository.
 
 ---
-
-*Last updated: 2026-07-22*
