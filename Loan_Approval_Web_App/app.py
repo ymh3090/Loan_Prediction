@@ -2,11 +2,6 @@ from flask import Flask, render_template, request, jsonify
 import joblib
 import pandas as pd
 
-
-# =========================================
-# Flask App
-# =========================================
-
 app = Flask(__name__)
 
 

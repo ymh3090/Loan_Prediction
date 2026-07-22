@@ -7,531 +7,305 @@
    DOM ELEMENTS
 ========================================================= */
 
-const predictionForm = document.getElementById("predictionForm");
+const dom = {
 
-const predictButton = document.getElementById("predictButton");
+    predictionForm: document.getElementById("predictionForm"),
+    predictButton: document.getElementById("predictButton"),
+    clearFormButton: document.getElementById("clearForm"),
+    randomizeButton: document.getElementById("randomizeForm"),
 
-const clearFormButton = document.getElementById("clearForm");
+    emptyResult: document.getElementById("emptyResult"),
+    resultContent: document.getElementById("resultContent"),
+    errorResult: document.getElementById("errorResult"),
+    errorMessage: document.getElementById("errorMessage"),
+    dismissError: document.getElementById("dismissError"),
 
-const emptyResult = document.getElementById("emptyResult");
+    resultTitle: document.getElementById("resultTitle"),
+    resultDescription: document.getElementById("resultDescription"),
+    resultIcon: document.getElementById("resultIcon"),
 
-const resultContent = document.getElementById("resultContent");
+    confidenceValue: document.getElementById("confidenceValue"),
+    confidenceProgress: document.getElementById("confidenceProgress"),
 
-const resultTitle = document.getElementById("resultTitle");
+    cibilStatus: document.getElementById("cibilStatus"),
+    loanStatus: document.getElementById("loanStatus"),
+    assetStatus: document.getElementById("assetStatus"),
 
-const resultDescription = document.getElementById("resultDescription");
+    currentTime: document.getElementById("currentTime"),
 
-const resultIcon = document.getElementById("resultIcon");
+    navItems: document.querySelectorAll(".nav-item"),
+    sections: document.querySelectorAll("main section[id]"),
+    inputs: document.querySelectorAll("input, select")
 
-const confidenceValue = document.getElementById("confidenceValue");
-
-const confidenceProgress = document.getElementById("confidenceProgress");
-
-const cibilStatus = document.getElementById("cibilStatus");
-
-const loanStatus = document.getElementById("loanStatus");
-
-const assetStatus = document.getElementById("assetStatus");
-
-const currentTime = document.getElementById("currentTime");
+};
 
 
 /* =========================================================
    LIVE CLOCK
 ========================================================= */
 
-function updateClock() {
+const clock = {
 
-    const now = new Date();
+    init() {
+        this.update();
+        setInterval(() => this.update(), 1000);
+    },
 
-    const hours = String(
-        now.getHours()
-    ).padStart(2, "0");
+    update() {
+        const now = new Date();
+        const hours = String(now.getHours()).padStart(2, "0");
+        const minutes = String(now.getMinutes()).padStart(2, "0");
+        dom.currentTime.textContent = `${hours}:${minutes}:${String(now.getSeconds())}`;
+    }
 
-    const minutes = String(
-        now.getMinutes()
-    ).padStart(2, "0");
-
-    currentTime.textContent = `${hours}:${minutes}`;
-
-}
-
-
-updateClock();
-
-
-setInterval(
-
-    updateClock,
-
-    1000
-
-);
+};
 
 
 /* =========================================================
-   FORM DATA
+   RESULT PANEL
+   (three mutually-exclusive states: empty / content / error)
 ========================================================= */
 
-function collectFormData() {
+const resultPanel = {
 
-    const formData = new FormData(
-        predictionForm
-    );
+    hideAll() {
+        dom.emptyResult.style.display = "none";
+        dom.resultContent.classList.remove("show");
+        dom.errorResult.classList.remove("show");
+    },
 
-    return {
+    showEmpty() {
+        this.hideAll();
+        dom.emptyResult.style.display = "flex";
 
-        no_of_dependents: Number(
-            formData.get("no_of_dependents")
-        ),
+        dom.confidenceValue.textContent = "0%";
+        dom.confidenceProgress.style.width = "0%";
 
-        education: Number(
-            formData.get("education")
-        ),
+        dom.cibilStatus.textContent = "-";
+        dom.loanStatus.textContent = "-";
+        dom.assetStatus.textContent = "-";
 
-        self_employed: Number(
-            formData.get("self_employed")
-        ),
+        dom.resultIcon.classList.remove("rejected");
+        dom.resultIcon.innerHTML = '<i class="fa-solid fa-check"></i>';
+    },
 
-        income_annum: Number(
-            formData.get("income_annum")
-        ),
+    showError(message) {
+        this.hideAll();
+        dom.errorMessage.textContent =
+            message || "Something went wrong. Please try again.";
+        dom.errorResult.classList.add("show");
+    },
 
-        loan_amount: Number(
-            formData.get("loan_amount")
-        ),
+    showResult(data) {
+        this.hideAll();
+        dom.resultContent.classList.add("show");
 
-        loan_term: Number(
-            formData.get("loan_term")
-        ),
+        const isApproved = data.result === "approved";
 
-        cibil_score: Number(
-            formData.get("cibil_score")
-        ),
+        dom.resultTitle.textContent = data.result_text;
 
-        residential_assets_value: Number(
-            formData.get(
-                "residential_assets_value"
-            )
-        ),
+        dom.resultDescription.textContent = isApproved
+            ? "The AI model predicts a positive loan approval outcome based on the provided financial information."
+            : "The AI model predicts that the application may not meet the required approval criteria.";
 
-        commercial_assets_value: Number(
-            formData.get(
-                "commercial_assets_value"
-            )
-        ),
+        dom.resultIcon.classList.toggle("rejected", !isApproved);
+        dom.resultIcon.innerHTML = isApproved
+            ? '<i class="fa-solid fa-check"></i>'
+            : '<i class="fa-solid fa-xmark"></i>';
 
-        luxury_assets_value: Number(
-            formData.get(
-                "luxury_assets_value"
-            )
-        ),
+        const confidence = data.confidence;
+        dom.confidenceValue.textContent = `${confidence}%`;
+        dom.confidenceProgress.style.width = `${confidence}%`;
 
-        bank_asset_value: Number(
-            formData.get(
-                "bank_asset_value"
-            )
-        )
+        dom.cibilStatus.textContent = data.analysis.cibil_status;
+        dom.loanStatus.textContent = data.analysis.loan_status;
+        dom.assetStatus.textContent = data.analysis.asset_status;
 
-    };
+        // Scroll to result on mobile / narrow layouts
+        if (window.innerWidth <= 1150) {
+            document.getElementById("resultCard").scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+        }
+    }
 
-}
+};
 
 
 /* =========================================================
-   LOADING STATE
+   FORM
 ========================================================= */
 
-function setLoadingState(isLoading) {
-
-    if (isLoading) {
-
-        predictButton.classList.add("loading");
-
-        predictButton.disabled = true;
-
-    } else {
-
-        predictButton.classList.remove("loading");
-
-        predictButton.disabled = false;
-
-    }
-
-}
-
-
-/* =========================================================
-   DISPLAY RESULT
-========================================================= */
-
-function displayResult(data) {
-
-    const isApproved =
-        data.result === "approved";
-
-
-    // Hide Empty State
-
-    emptyResult.style.display = "none";
-
-
-    // Show Result
-
-    resultContent.classList.add("show");
-
-
-    // Result Title
-
-    resultTitle.textContent =
-        data.result_text;
-
-
-    // Result Description
-
-    if (isApproved) {
-
-        resultDescription.textContent =
-            "The AI model predicts a positive loan approval outcome based on the provided financial information.";
-
-    } else {
-
-        resultDescription.textContent =
-            "The AI model predicts that the application may not meet the required approval criteria.";
-
-    }
-
-
-    // Result Icon
-
-    if (isApproved) {
-
-        resultIcon.classList.remove("rejected");
-
-        resultIcon.innerHTML =
-            '<i class="fa-solid fa-check"></i>';
-
-    } else {
-
-        resultIcon.classList.add("rejected");
-
-        resultIcon.innerHTML =
-            '<i class="fa-solid fa-xmark"></i>';
-
-    }
-
-
-    // Confidence
-
-    const confidence =
-        data.confidence;
-
-
-    confidenceValue.textContent =
-        `${confidence}%`;
-
-
-    confidenceProgress.style.width =
-        `${confidence}%`;
-
-
-    // Analysis
-
-    cibilStatus.textContent =
-        data.analysis.cibil_status;
-
-
-    loanStatus.textContent =
-        data.analysis.loan_status;
-
-
-    assetStatus.textContent =
-        data.analysis.asset_status;
-
-
-    // Scroll To Result On Mobile
-
-    if (window.innerWidth <= 1150) {
-
-        document.getElementById(
-            "resultCard"
-        ).scrollIntoView({
-
-            behavior: "smooth",
-
-            block: "center"
-
-        });
-
-    }
-
-}
-
-
-/* =========================================================
-   PREDICTION REQUEST
-========================================================= */
-
-predictionForm.addEventListener(
-
-    "submit",
-
-    async function (event) {
-
+const form = {
+
+    collect() {
+        const formData = new FormData(dom.predictionForm);
+
+        return {
+            no_of_dependents: Number(formData.get("no_of_dependents")),
+            education: Number(formData.get("education")),
+            self_employed: Number(formData.get("self_employed")),
+            income_annum: Number(formData.get("income_annum")),
+            loan_amount: Number(formData.get("loan_amount")),
+            loan_term: Number(formData.get("loan_term")),
+            cibil_score: Number(formData.get("cibil_score")),
+            residential_assets_value: Number(formData.get("residential_assets_value")),
+            commercial_assets_value: Number(formData.get("commercial_assets_value")),
+            luxury_assets_value: Number(formData.get("luxury_assets_value")),
+            bank_asset_value: Number(formData.get("bank_asset_value"))
+        };
+    },
+
+    setLoading(isLoading) {
+        dom.predictButton.classList.toggle("loading", isLoading);
+        dom.predictButton.disabled = isLoading;
+    },
+
+    async submitPrediction(event) {
         event.preventDefault();
 
+        form.setLoading(true);
 
-        setLoadingState(true);
-
-
-        const inputData =
-            collectFormData();
-
+        const inputData = form.collect();
 
         try {
 
+            const response = await fetch("/predict", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(inputData)
+            });
 
-            const response = await fetch(
-
-                "/predict",
-
-                {
-
-                    method: "POST",
-
-                    headers: {
-
-                        "Content-Type":
-                            "application/json"
-
-                    },
-
-                    body: JSON.stringify(
-
-                        inputData
-
-                    )
-
-                }
-
-            );
-
-
-            const data =
-                await response.json();
-
+            const data = await response.json();
 
             if (!response.ok || !data.success) {
-
-                throw new Error(
-
-                    data.message ||
-                    "Prediction failed."
-
-                );
-
+                throw new Error(data.message || "Prediction failed.");
             }
 
-
-            displayResult(data);
-
+            resultPanel.showResult(data);
 
         } catch (error) {
 
-
-            alert(
-
-                error.message ||
-
-                "Something went wrong. Please try again."
-
-            );
-
+            resultPanel.showError(error.message);
 
         } finally {
 
-
-            setLoadingState(false);
-
+            form.setLoading(false);
 
         }
+    },
 
+    clear() {
+        dom.predictionForm.reset();
+        resultPanel.showEmpty();
+    },
+
+    randomize() {
+
+        const randInt = (min, max, step = 1) => {
+            const steps = Math.floor((max - min) / step);
+            return min + Math.floor(Math.random() * (steps + 1)) * step;
+        };
+
+        const setValue = (name, value) => {
+            const field = dom.predictionForm.elements[name];
+            if (field) field.value = value;
+        };
+
+        setValue("no_of_dependents", randInt(0, 5));
+        setValue("education", Math.random() < 0.5 ? "1" : "0");
+        setValue("self_employed", Math.random() < 0.5 ? "1" : "0");
+        setValue("income_annum", randInt(200000, 2000000, 10000));
+        setValue("loan_amount", randInt(50000, 1500000, 10000));
+        setValue("loan_term", randInt(2, 20, 2));
+        setValue("cibil_score", randInt(300, 900, 5));
+        setValue("residential_assets_value", randInt(0, 2000000, 10000));
+        setValue("commercial_assets_value", randInt(0, 1000000, 10000));
+        setValue("luxury_assets_value", randInt(0, 500000, 10000));
+        setValue("bank_asset_value", randInt(0, 500000, 10000));
+
+        dom.inputs.forEach((input) => input.classList.remove("input-error"));
     }
 
-);
+};
 
 
 /* =========================================================
-   CLEAR FORM
+   SIDEBAR NAVIGATION (click + scroll-spy)
 ========================================================= */
 
-clearFormButton.addEventListener(
+const navigation = {
 
-    "click",
+    init() {
+        dom.navItems.forEach((item) => {
+            item.addEventListener("click", () => this.setActive(item));
+        });
 
-    function () {
+        if (dom.sections.length && "IntersectionObserver" in window) {
+            this.observeSections();
+        }
+    },
 
+    setActive(activeItem) {
+        dom.navItems.forEach((nav) => nav.classList.remove("active"));
+        activeItem.classList.add("active");
+    },
 
-        predictionForm.reset();
+    observeSections() {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
 
+                    const match = document.querySelector(
+                        `.nav-item[href="#${entry.target.id}"]`
+                    );
 
-        // Hide Result
-
-        resultContent.classList.remove(
-            "show"
-        );
-
-
-        emptyResult.style.display =
-            "flex";
-
-
-        // Reset Confidence
-
-        confidenceValue.textContent =
-            "0%";
-
-
-        confidenceProgress.style.width =
-            "0%";
-
-
-        // Reset Analysis
-
-        cibilStatus.textContent =
-            "-";
-
-
-        loanStatus.textContent =
-            "-";
-
-
-        assetStatus.textContent =
-            "-";
-
-
-        // Reset Result Icon
-
-        resultIcon.classList.remove(
-            "rejected"
-        );
-
-
-        resultIcon.innerHTML =
-            '<i class="fa-solid fa-check"></i>';
-
-
-    }
-
-);
-
-
-/* =========================================================
-   SIDEBAR NAVIGATION
-========================================================= */
-
-const navItems =
-    document.querySelectorAll(
-        ".nav-item"
-    );
-
-
-navItems.forEach(
-
-    function (item) {
-
-
-        item.addEventListener(
-
-            "click",
-
-            function () {
-
-
-                navItems.forEach(
-
-                    function (nav) {
-
-                        nav.classList.remove(
-                            "active"
-                        );
-
-                    }
-
-                );
-
-
-                item.classList.add(
-                    "active"
-                );
-
-
+                    if (match) this.setActive(match);
+                });
+            },
+            {
+                // Trigger when a section occupies the vertical center of the viewport
+                rootMargin: "-45% 0px -45% 0px",
+                threshold: 0
             }
-
         );
 
+        dom.sections.forEach((section) => observer.observe(section));
     }
 
-);
+};
 
 
 /* =========================================================
    INPUT VALIDATION UX
 ========================================================= */
 
-const inputs =
-    document.querySelectorAll(
+const inputValidation = {
 
-        "input, select"
-
-    );
-
-
-inputs.forEach(
-
-    function (input) {
-
-
-        input.addEventListener(
-
-            "input",
-
-            function () {
-
-                input.classList.remove(
-                    "input-error"
-                );
-
-            }
-
-        );
-
-
-        input.addEventListener(
-
-            "change",
-
-            function () {
-
-                input.classList.remove(
-                    "input-error"
-                );
-
-            }
-
-        );
-
+    init() {
+        dom.inputs.forEach((input) => {
+            const clearError = () => input.classList.remove("input-error");
+            input.addEventListener("input", clearError);
+            input.addEventListener("change", clearError);
+        });
     }
 
-);
+};
 
 
 /* =========================================================
    PAGE READY
 ========================================================= */
 
-console.log(
+clock.init();
+navigation.init();
+inputValidation.init();
 
-    "LoanIQ AI System initialized successfully."
+dom.predictionForm.addEventListener("submit", form.submitPrediction);
+dom.clearFormButton.addEventListener("click", () => form.clear());
+dom.randomizeButton.addEventListener("click", () => form.randomize());
+dom.dismissError.addEventListener("click", () => resultPanel.showEmpty());
 
-);
+console.log("LoanIQ AI System initialized successfully.");
