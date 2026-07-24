@@ -19,27 +19,27 @@ Loan_Prediction/
 └── .idea/                    # IDE configuration files
 ```
 
-## 🚀 Features
+##  Features
 
 - **Predictive Analytics**: Classification models for loan approval prediction
 - **Interactive Dashboard**: Web application for real-time loan approval predictions
 - **Data Analysis**: Comprehensive exploratory data analysis and feature engineering
 - **Multiple Algorithms**: Implementation of various machine learning algorithms
 
-## 💻 Technology Stack
+##  Technology Stack
 
 - **Python**: Core language for machine learning
 - **Jupyter Notebooks**: Data analysis and model experimentation
 - **HTML/Web Framework**: Interactive web application interface
-- **Scikit-learn / Pandas / NumPy**: Data processing and ML modeling
+- **Scikit-learn / Pandas / NumPy / Matplotlib / Seaborn**: Data processing and ML modeling
 
-## 📊 Project Composition
+##  Project Composition
 
 - **HTML**: 51.4% (Web application frontend)
 - **Jupyter Notebooks**: 48% (Analysis and model development)
 - **Other**: 0.6%
 
-## 🔧 Usage
+##  Usage
 
 ### Data Analysis & Model Development
 Navigate to the `Project_NTI/` directory to explore the Jupyter notebooks for:
@@ -47,10 +47,7 @@ Navigate to the `Project_NTI/` directory to explore the Jupyter notebooks for:
 - Feature Engineering
 - Model Training and Evaluation
 
-### Web Application
-Access the `Loan_Approval_Web_App/` directory for the interactive web interface to make loan predictions.
-
-## 📝 Getting Started
+##  Getting Started
 
 1. Clone the repository:
    ```bash
@@ -70,9 +67,10 @@ Access the `Loan_Approval_Web_App/` directory for the interactive web interface 
 
 4. Run the web application:
    - Navigate to the `Loan_Approval_Web_App/` directory
-   - Follow application-specific instructions
+   - Run the Flask application using `python app.py`
+   
 
-## 📚 Model Details
+## Model Details
 
 The project implements machine learning classification models to predict loan approval based on applicant features such as:
 - Income
@@ -81,11 +79,11 @@ The project implements machine learning classification models to predict loan ap
 - Loan amount
 - And other relevant factors
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Please feel free to submit pull requests or open issues for bugs and feature requests.
 
-## 📞 Support
+## Support
 
 For questions or issues, please open an issue in the repository.
 

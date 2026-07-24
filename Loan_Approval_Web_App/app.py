@@ -35,11 +35,6 @@ def home():
 def predict():
 
     try:
-
-        # -------------------------------------
-        # Get Data From Request
-        # -------------------------------------
-
         data = request.get_json()
 
         no_of_dependents = int(
@@ -100,18 +95,16 @@ def predict():
 
 
         if loan_amount <= 0:
-
             return jsonify({
                 "success": False,
                 "message": "Loan amount must be greater than zero."
             }), 400
 
 
-        if cibil_score < 0 or cibil_score > 900:
-
+        if cibil_score < 300 or cibil_score > 900:
             return jsonify({
                 "success": False,
-                "message": "CIBIL score must be between 0 and 900."
+                "message": "CIBIL score must be between 300 and 900."
             }), 400
 
 
@@ -121,10 +114,7 @@ def predict():
 
         total_assets = (
 
-            residential_assets_value
-            + commercial_assets_value
-            + luxury_assets_value
-            + bank_asset_value
+            residential_assets_value + commercial_assets_value + luxury_assets_value + bank_asset_value
 
         )
 
