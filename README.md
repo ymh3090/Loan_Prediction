@@ -33,12 +33,6 @@ Loan_Prediction/
 - **HTML/Web Framework**: Interactive web application interface
 - **Scikit-learn / Pandas / NumPy / Matplotlib / Seaborn**: Data processing and ML modeling
 
-##  Project Composition
-
-- **HTML**: 51.4% (Web application frontend)
-- **Jupyter Notebooks**: 48% (Analysis and model development)
-- **Other**: 0.6%
-
 ##  Usage
 
 ### Data Analysis & Model Development
